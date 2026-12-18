@@ -1,0 +1,3 @@
+LIBRARY gma9umd
+EXPORTS
+    OpenAdapter

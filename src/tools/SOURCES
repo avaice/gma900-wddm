@@ -1,0 +1,13 @@
+# WDK 7.1.0 build file for gma9info.exe (x86 Free Build Environment, Windows 7)
+TARGETNAME=gma9info
+TARGETTYPE=PROGRAM
+UMTYPE=console
+UMENTRY=main
+USE_MSVCRT=1
+C_DEFINES=$(C_DEFINES) -D_CRT_SECURE_NO_WARNINGS
+INCLUDES=$(INCLUDES);..\shared;$(DDK_INC_PATH)
+TARGETLIBS=$(SDK_LIB_PATH)\kernel32.lib $(SDK_LIB_PATH)\user32.lib
+SOURCES=gma9info.c
+
+# Bring-up: keep warnings visible in the .wrn log but do not fail the build on them.
+USER_C_FLAGS=$(USER_C_FLAGS) /WX-

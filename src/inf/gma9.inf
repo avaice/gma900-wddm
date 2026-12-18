@@ -1,0 +1,93 @@
+;
+; gma9.inf - unofficial WDDM 1.1 driver for the Intel 915G / 915GM
+; integrated graphics (Windows 7, 32-bit only).
+;
+; Not an Intel driver. Test-signing or a catalog signed by you is needed
+; to install it (see docs).
+;
+; References: WDK "Installing display miniport and user-mode display
+; drivers", "Enabling support for the Direct3D version 10 DDI" (format
+; of UserModeDriverName: first entry is the D3D9 DLL; a D3D9-only
+; driver lists one entry), FeatureScore directive for display INFs.
+;
+
+[Version]
+Signature   = "$Windows NT$"
+Class       = Display
+ClassGUID   = {4D36E968-E325-11CE-BFC1-08002BE10318}
+Provider    = %ProviderName%
+DriverVer   = 12/18/2026,0.4.0.0
+CatalogFile = gma9.cat
+
+[DestinationDirs]
+DefaultDestDir  = 11
+gma9.Miniport   = 12    ; %SystemRoot%\System32\drivers
+gma9.UserMode   = 11    ; %SystemRoot%\System32
+
+[SourceDisksNames]
+1 = %DiskName%,,,
+
+[SourceDisksFiles]
+gma9kmd.sys = 1
+gma9umd.dll = 1
+
+[Manufacturer]
+%ManufacturerName% = gma9, NTx86
+
+[gma9.NTx86]
+; Function 0: the display controller this driver runs.
+%gma9.915GM%    = gma9_Install, PCI\VEN_8086&DEV_2592
+%gma9.915G%     = gma9_Install, PCI\VEN_8086&DEV_2582
+
+; ------------------------------------------------------------------
+; Function 0
+; ------------------------------------------------------------------
+[gma9_Install]
+FeatureScore = F6
+; Win7 dxgkrnl reads the driver key itself, not its Settings subkey.
+AddReg = gma9_SoftwareDeviceSettings
+CopyFiles    = gma9.Miniport, gma9.UserMode
+
+[gma9.Miniport]
+gma9kmd.sys
+
+[gma9.UserMode]
+gma9umd.dll
+
+[gma9_SoftwareDeviceSettings]
+; D3D9 user-mode driver. Windows 7's DWM uses Direct3D 10.1 at feature
+; level 9.x, which runs on this same D3D9 DDI.
+HKR,, UserModeDriverName,      %REG_MULTI_SZ%, gma9umd.dll
+HKR,, InstalledDisplayDrivers, %REG_MULTI_SZ%, gma9umd
+; Driver settings (read by gma9kmd.sys from this key at start):
+;   Enable3D       0 = 2D/Basic only, 1 = accept 3D command buffers
+;   LocalMemoryMB  size of the driver-owned video memory segment (8..128)
+;   ScaledModes    1 = offer 1024x768 / 800x600 scaled on the LVDS panel
+;   DebugLevel     0 errors .. 3 trace (DbgPrint, view with DbgView)
+HKR,, Enable3D,      %REG_DWORD%, 1
+HKR,, LocalMemoryMB, %REG_DWORD%, 32
+HKR,, ScaledModes,   %REG_DWORD%, 0
+HKR,, DebugLevel,    %REG_DWORD%, 0
+
+[gma9_Install.Services]
+AddService = gma9kmd, %SPSVCINST_ASSOCSERVICE%, gma9_Service
+
+[gma9_Service]
+DisplayName    = %gma9.ServiceName%
+ServiceType    = 1          ; SERVICE_KERNEL_DRIVER
+StartType      = 3          ; SERVICE_DEMAND_START
+ErrorControl   = 0          ; SERVICE_ERROR_IGNORE
+LoadOrderGroup = Video
+ServiceBinary  = %12%\gma9kmd.sys
+
+[Strings]
+ProviderName       = "gma9 project (unofficial)"
+ManufacturerName   = "Intel 915 graphics (gma9 unofficial driver)"
+DiskName           = "gma9 driver disk"
+gma9.915GM         = "Intel 915GM graphics (gma9 WDDM, unofficial)"
+gma9.915G          = "Intel 915G graphics (gma9 WDDM, unofficial)"
+gma9.ServiceName   = "gma9 WDDM display miniport"
+
+SPSVCINST_ASSOCSERVICE = 0x00000002
+REG_MULTI_SZ           = 0x00010000
+REG_DWORD              = 0x00010001

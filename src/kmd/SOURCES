@@ -1,0 +1,26 @@
+# WDK 7.1.0 build file for gma9kmd.sys (Windows 7 x86 checked/free build
+# environment: "x86 Free Build Environment" -> Windows 7).
+TARGETNAME=gma9kmd
+TARGETTYPE=DRIVER
+
+# WDDM 1.1 miniport interface.
+C_DEFINES=$(C_DEFINES) -DDXGKDDI_INTERFACE_VERSION=DXGKDDI_INTERFACE_VERSION_WIN7
+
+INCLUDES=$(INCLUDES);..\shared
+
+MSC_WARNING_LEVEL=/W4
+
+TARGETLIBS=$(DDK_LIB_PATH)\displib.lib
+
+SOURCES=\
+    gma9_main.c     \
+    gma9_hw.c       \
+    gma9_display.c  \
+    gma9_memory.c   \
+    gma9_render.c   \
+    gma9_trace.c  \
+    gma9_log.c      \
+    gma9kmd.rc
+
+# Bring-up: keep warnings visible in the .wrn log but do not fail the build on them.
+USER_C_FLAGS=$(USER_C_FLAGS) /WX-

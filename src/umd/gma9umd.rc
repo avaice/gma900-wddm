@@ -1,0 +1,32 @@
+/* Version resource for gma9umd.dll (written out in full so no
+ * Microsoft product strings from common.ver end up in it). */
+#include <windows.h>
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION     0,4,0,0
+PRODUCTVERSION  0,4,0,0
+FILEFLAGSMASK   VS_FFI_FILEFLAGSMASK
+FILEFLAGS       0
+FILEOS          VOS_NT_WINDOWS32
+FILETYPE        VFT_DLL
+FILESUBTYPE     VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName",      "gma9 project (unofficial, not Intel)\0"
+            VALUE "FileDescription",  "Intel 915G/915GM Direct3D 9 user-mode driver (unofficial)\0"
+            VALUE "FileVersion",      "0.4.0.0\0"
+            VALUE "InternalName",     "gma9umd.dll\0"
+            VALUE "LegalCopyright",   "MIT license\0"
+            VALUE "OriginalFilename", "gma9umd.dll\0"
+            VALUE "ProductName",      "gma9 WDDM driver\0"
+            VALUE "ProductVersion",   "0.4.0.0\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

@@ -1,0 +1,35 @@
+# WDK 7.1.0 build file for gma9umd.dll, the Windows 7 x86 D3D9 user-mode
+# display driver ("x86 Free Build Environment" -> Windows 7).
+TARGETNAME=gma9umd
+TARGETTYPE=DYNLINK
+UMTYPE=windows
+DLLENTRY=_DllMainCRTStartup
+DLLDEF=gma9umd.def
+USE_MSVCRT=1
+
+C_DEFINES=$(C_DEFINES) -DD3D_UMD_INTERFACE_VERSION=D3D_UMD_INTERFACE_VERSION_WIN7 -D_CRT_SECURE_NO_WARNINGS
+
+INCLUDES=$(INCLUDES);..\shared;..\shader;..\third_party\mesa;$(DDK_INC_PATH)
+
+MSC_WARNING_LEVEL=/W3
+
+TARGETLIBS=$(SDK_LIB_PATH)\kernel32.lib \
+           $(SDK_LIB_PATH)\user32.lib
+
+# The shader translators live in ..\shader and are built into this DLL.
+SOURCES=\
+    gma9umd.rc          \
+    umd_main.c          \
+    umd_device.c        \
+    umd_state.c         \
+    umd_resource.c      \
+    umd_cmdbuf.c        \
+    umd_emit.c          \
+    umd_draw.c          \
+    umd_blt.c           \
+    sh_shader_decode.c  \
+    sh_ps_i915.c        \
+    sh_vs_interp.c
+
+# Bring-up: keep warnings visible in the .wrn log but do not fail the build on them.
+USER_C_FLAGS=$(USER_C_FLAGS) /WX-
