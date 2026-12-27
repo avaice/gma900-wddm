@@ -2,6 +2,7 @@ gma900-wddm
 ==========================================================
 
 A project to get Aero running on the Intel 915G / 915GM / 910GML.
+Follow the development: https://x.com/_avaice
 
 <img width="1024" height="768" alt="image" src="https://github.com/user-attachments/assets/2ec994c0-5765-4130-b263-57b226282e4c" />
 
